@@ -1,0 +1,8 @@
+python-telegram-bot==20.7
+requests==2.31.0
+pyHanko==0.21.0
+pywin32==306
+python-dotenv==1.0.0
+pystray==0.19.5
+Pillow==10.1.0
+pyinstaller==6.3.0

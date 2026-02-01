@@ -1,0 +1,23 @@
+{
+  "bot_token": "PASTE_TELEGRAM_BOT_TOKEN",
+  "password_sha256": "PASTE_SHA256_HASH",
+  "allowed_user_ids": [123456789],
+  "tally_url": "http://localhost:9000",
+  "tally_company": "Sri Lakshminarsimha Industries",
+  "tally_financial_year": "2025-26",
+  "printer_name": "",
+  "paths": {
+    "base": "C:\\TallyBot",
+    "temp": "C:\\TallyBot\\temp",
+    "archive": "C:\\TallyBot\\archive",
+    "logs": "C:\\TallyBot\\logs",
+    "certs": "C:\\TallyBot\\certs",
+    "cert_path": "C:\\TallyBot\\certs\\signature.pfx"
+  },
+  "allowed_items": [
+    "Vijaykrishna Idli Rawa",
+    "Veer Idli Rawa",
+    "Veena Idli Rawa"
+  ],
+  "health_check_minutes": 5
+}
