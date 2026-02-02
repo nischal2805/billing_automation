@@ -11,8 +11,8 @@ class TallyBotSetup:
     def __init__(self, root):
         self.root = root
         self.root.title("Tally Telegram Bot - Setup")
-        self.root.geometry("600x800")
-        self.root.resizable(False, False)
+        self.root.geometry("700x700")
+        self.root.resizable(True, True)
         
         self.config_path = os.path.join(os.path.dirname(__file__), "config.json")
         self.config = self.load_config()
@@ -64,8 +64,24 @@ class TallyBotSetup:
         )
         header.pack(fill=tk.X)
         
+        # Create canvas and scrollbar for scrolling
+        canvas = tk.Canvas(self.root)
+        scrollbar = ttk.Scrollbar(self.root, orient="vertical", command=canvas.yview)
+        scrollable_frame = ttk.Frame(canvas)
+        
+        scrollable_frame.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
+        )
+        
+        canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
+        canvas.configure(yscrollcommand=scrollbar.set)
+        
+        canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+        
         # Main frame
-        main_frame = ttk.Frame(self.root, padding="20")
+        main_frame = ttk.Frame(scrollable_frame, padding="20")
         main_frame.pack(fill=tk.BOTH, expand=True)
         
         # Telegram Bot Token
