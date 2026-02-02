@@ -85,6 +85,8 @@ class TallyBotSetup:
         self.password_entry = ttk.Entry(main_frame, width=70, show="*")
         self.password_entry.pack(fill=tk.X, pady=(0, 5))
         self.show_password_var = tk.BooleanVar()
+        ttk.Checkbutton(main_frame, text="Show password", variable=self.show_password_var, command=self.toggle_password).pack(anchor=tk.W)
+        
         # Tally URL
         ttk.Label(main_frame, text="Tally Gateway URL:", font=("Arial", 10, "bold")).pack(anchor=tk.W, pady=(10, 5))
         self.tally_url_entry = ttk.Entry(main_frame, width=70)
@@ -102,8 +104,6 @@ class TallyBotSetup:
         self.tally_year_entry = ttk.Entry(main_frame, width=70)
         self.tally_year_entry.pack(fill=tk.X, pady=(0, 5))
         ttk.Label(main_frame, text="Format: 2025-26 or 2025-2026", font=("Arial", 8), foreground="gray").pack(anchor=tk.W)
-        
-        # Printer Name_frame, text="Default: http://localhost:9000", font=("Arial", 8), foreground="gray").pack(anchor=tk.W)
         
         # Printer Name
         ttk.Label(main_frame, text="Printer Name (optional):", font=("Arial", 10, "bold")).pack(anchor=tk.W, pady=(10, 5))
@@ -155,8 +155,6 @@ class TallyBotSetup:
     
     def load_current_config(self):
         self.token_entry.insert(0, self.config.get("bot_token", ""))
-    def load_current_config(self):
-        self.token_entry.insert(0, self.config.get("bot_token", ""))
         
         user_ids = self.config.get("allowed_user_ids", [])
         self.userids_entry.insert(0, ", ".join(map(str, user_ids)))
@@ -168,6 +166,8 @@ class TallyBotSetup:
         
         cert_path = self.config.get("paths", {}).get("cert_path", "")
         self.cert_entry.insert(0, cert_path)
+    
+    def save_config(self):
         try:
             token = self.token_entry.get().strip()
             if not token:
@@ -194,8 +194,6 @@ class TallyBotSetup:
             self.config["tally_url"] = self.tally_url_entry.get().strip()
             self.config["tally_company"] = self.tally_company_entry.get().strip()
             self.config["tally_financial_year"] = self.tally_year_entry.get().strip()
-            self.config["printer_name"] = self.printer_entry.get().strip()
-            self.config["tally_url"] = self.tally_url_entry.get().strip()
             self.config["printer_name"] = self.printer_entry.get().strip()
             
             cert_path = self.cert_entry.get().strip()
